@@ -1,4 +1,5 @@
 import { fetchForecast, searchCities } from './weather-api.js';
+import { loadPreferences, savePreferences } from './weather-storage.js';
 
 const cityForm = document.querySelector('#city-form');
 const cityQuery = document.querySelector('#city-query');
@@ -16,11 +17,12 @@ const outlook = document.querySelector('#outlook');
 const forecastDays = document.querySelector('#forecast-days');
 const dayTemplate = document.querySelector('#day-template');
 
-const places = new Map();
+const preferences = loadPreferences();
+const places = preferences.places;
 const dayNames = ['Сегодня', 'Завтра', 'Послезавтра'];
 const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const numberFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
-let activePlace = null;
+let activePlace = preferences.activePlace;
 let searchTimer;
 let searchRequest;
 let forecastRequest;
@@ -141,11 +143,16 @@ function renderPlaces(focusSelected = false) {
   }
 }
 
-function selectPlace(place, focusSelected = false) {
-  activePlace = place;
-  placeTitle.textContent = place.name;
+function showActivePlace(focusSelected = false) {
+  placeTitle.textContent = activePlace.name;
   renderPlaces(focusSelected);
   loadForecast();
+}
+
+function selectPlace(place, focusSelected = false) {
+  activePlace = place;
+  savePreferences(places, place.id);
+  showActivePlace(focusSelected);
 }
 
 function clearCitySearch() {
@@ -226,6 +233,7 @@ function requestLocation() {
     if (activePlace === placeBeforeRequest) {
       selectPlace(place);
     } else {
+      savePreferences(places, activePlace.id);
       renderPlaces();
     }
   }, error => {
@@ -256,4 +264,9 @@ cityForm.addEventListener('submit', event => {
 
 refreshButton.addEventListener('click', loadForecast);
 locateButton.addEventListener('click', requestLocation);
-requestLocation();
+
+if (activePlace) {
+  showActivePlace();
+} else {
+  requestLocation();
+}
