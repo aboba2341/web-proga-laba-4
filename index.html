@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef3f1">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" type="module"></script>
+  <title>Атмосфера — прогноз погоды</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <p class="brand"><span class="brand-mark" aria-hidden="true">◒</span> Атмосфера</p>
+      <button class="button button-outline" id="refresh" type="button" disabled>Обновить</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <aside class="locations" aria-labelledby="locations-title">
+      <h2 id="locations-title">Города</h2>
+      <form class="city-form" id="city-form" novalidate>
+        <label for="city-query">Добавить город</label>
+        <input id="city-query" type="search" placeholder="Например, Казань" autocomplete="off" maxlength="100"
+          aria-describedby="city-feedback">
+        <p class="feedback" id="city-feedback" role="status" hidden></p>
+        <ul class="suggestions" id="city-suggestions" aria-label="Результаты поиска" hidden></ul>
+      </form>
+
+      <ul class="city-list" id="city-list" aria-label="Добавленные города" hidden></ul>
+
+      <button class="button button-location" id="locate" type="button">Моё местоположение</button>
+      <p class="feedback" id="location-feedback" role="status" hidden></p>
+    </aside>
+
+    <div class="weather">
+      <section class="current" aria-labelledby="place-title">
+        <span class="current-label" id="current-label" hidden>Сейчас</span>
+        <h1 id="place-title">Прогноз погоды</h1>
+        <p class="forecast-feedback" id="forecast-feedback" role="status">Выбери город или включи геолокацию.</p>
+        <div id="current-weather" hidden>
+          <div class="conditions">
+            <p class="temperature" id="temperature"></p>
+            <p class="condition" id="condition"></p>
+          </div>
+          <span class="weather-symbol" id="weather-symbol" aria-hidden="true"></span>
+
+          <dl class="metrics">
+            <div><dt>Ощущается</dt><dd id="feels-like"></dd></div>
+            <div><dt>Влажность</dt><dd id="humidity"></dd></div>
+            <div><dt>Ветер</dt><dd id="wind"></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="outlook" id="outlook" aria-labelledby="outlook-title" hidden>
+        <h2 id="outlook-title">Прогноз на 3 дня</h2>
+        <ol class="forecast-days" id="forecast-days"></ol>
+      </section>
+      <p class="attribution">Данные прогноза предоставлены <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+    </div>
+  </main>
+
+  <template id="day-template">
+    <li class="forecast-day">
+      <div class="day-heading"><h3></h3><time></time></div>
+      <p class="day-condition"></p>
+      <p class="day-range"><span class="day-high"></span><span class="day-low"></span></p>
+      <p class="day-rain"></p>
+    </li>
+  </template>
+</body>
+</html>
